@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ESP32-S3-DEVKITC-1-N16R8V")(type "KiCad")(uri "${KIPRJMOD}/ESP32-S3-DEVKITC-1-N16R8V")(options "")(descr ""))
+  (lib (name "Modules_Footprints")(type "KiCad")(uri "${KIPRJMOD}/Modules_Footprints.pretty")(options "")(descr ""))
+)
