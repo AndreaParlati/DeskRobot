@@ -12,14 +12,24 @@ class CurrentEmotionCard extends StatelessWidget {
   Map<String, String> _getEmotionDetails(RobotExpression expression) {
     switch (expression) {
       case RobotExpression.happy:
-        return {'label': 'Felice', 'emoji': '😊', 'desc': 'Il robot è contento e pronto!'};
-      case RobotExpression.dizzy:
-        return {'label': 'Capogiro', 'emoji': '😵', 'desc': 'Il robot ha la testa che gira!'};
+        return {
+          'label': 'Felice',
+          'emoji': '😊',
+          'desc': 'Il robot è contento, suona e si muove!',
+        };
       case RobotExpression.sleepy:
-        return {'label': 'Assonnato', 'emoji': '😴', 'desc': 'Il robot sta per addormentarsi...'};
+        return {
+          'label': 'Assonnato',
+          'emoji': '😴',
+          'desc': 'Il robot è a riposo o ha la batteria quasi scarica.',
+        };
       case RobotExpression.neutral:
       default:
-        return {'label': 'Neutro', 'emoji': '😐', 'desc': 'Il robot è tranquillo e a riposo.'};
+        return {
+          'label': 'Neutro',
+          'emoji': '😐',
+          'desc': 'Il robot è tranquillo in attesa di interazioni.',
+        };
     }
   }
 
@@ -31,11 +41,11 @@ class CurrentEmotionCard extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: Colors.white.withOpacity(0.9),
+      color: Colors.white.withValues(alpha: 0.9),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: const Color(0xFFFFB5A7).withOpacity(0.5),
+          color: const Color(0xFFFFB5A7).withValues(alpha: 0.5),
           width: 1.5,
         ),
       ),
@@ -88,7 +98,7 @@ class CurrentEmotionCard extends StatelessWidget {
                           details['desc']!,
                           style: TextStyle(
                             fontSize: 13,
-                            color: primaryColor.withOpacity(0.8),
+                            color: primaryColor.withValues(alpha: 0.8),
                           ),
                         ),
                       ],

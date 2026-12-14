@@ -6,10 +6,10 @@ class IpConfigCard extends StatelessWidget {
   final VoidCallback onSetupWifiPressed;
 
   const IpConfigCard({
-    Key? key,
+    super.key,
     required this.controller,
     required this.onSetupWifiPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,21 +24,23 @@ class IpConfigCard extends StatelessWidget {
                 controller: controller,
                 decoration: const InputDecoration(
                   labelText: "Indirizzo Robot / Host",
-                  hintText: "deskrobot.local",
+                  hintText: "desk-robot.local",
                   prefixIcon: Icon(Icons.dns),
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),
                 onChanged: (value) {
-                  // Salva automaticamente l'host appena l'utente lo digita
-                  Esp32Service.saveHost(value);
+                  final trimmed = value.trim();
+                  if (trimmed.isNotEmpty) {
+                    Esp32Service.saveHost(trimmed);
+                  }
                 },
               ),
             ),
             const SizedBox(width: 8),
             IconButton(
               icon: const Icon(Icons.wifi_find),
-              tooltip: "Prima Configurazione Wi-Fi",
+              tooltip: "Configura Wi-Fi Robot",
               onPressed: onSetupWifiPressed,
             ),
           ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/esp32_service.dart';
 
 class WifiSetupDialog extends StatefulWidget {
-  const WifiSetupDialog({Key? key}) : super(key: key);
+  const WifiSetupDialog({super.key});
 
   @override
   State<WifiSetupDialog> createState() => _WifiSetupDialogState();
@@ -13,32 +13,43 @@ class _WifiSetupDialogState extends State<WifiSetupDialog> {
   final _passController = TextEditingController();
   bool _isLoading = false;
 
-  void _submitWifi() async {
-    if (_ssidController.text.trim().isEmpty) return;
+  @override
+  void dispose() {
+    _ssidController.dispose();
+    _passController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitWifi() async {
+    final ssid = _ssidController.text.trim();
+    if (ssid.isEmpty) return;
 
     setState(() => _isLoading = true);
 
-    bool success = await Esp32Service.sendWifiCredentials(
-      ssid: _ssidController.text.trim(),
+    final bool success = await Esp32Service.sendWifiCredentials(
+      ssid: ssid,
       password: _passController.text,
     );
 
+    if (!mounted) return;
     setState(() => _isLoading = false);
 
-    if (mounted) {
-      if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Wi-Fi inviato! Il robot si sta riavviando...")),
-        );
-        Navigator.pop(context);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Errore! Assicurati di essere connesso alla rete Wi-Fi 'DeskRobot-Setup'"),
-            backgroundColor: Colors.redAccent,
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Credenziali inviate! Connessione Wi-Fi in corso..."),
+        ),
+      );
+      Navigator.pop(context);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "Errore nell'invio! Verifica che il robot sia raggiungibile sulla rete.",
           ),
-        );
-      }
+          backgroundColor: Colors.redAccent,
+        ),
+      );
     }
   }
 
@@ -52,8 +63,7 @@ class _WifiSetupDialogState extends State<WifiSetupDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "1. Connettiti alla rete Wi-Fi 'DeskRobot-Setup' dallo smartphone.\n"
-              "2. Inserisci i dati del tuo Wi-Fi di casa:",
+              "Inserisci SSID e password della rete Wi-Fi a cui collegare l'ESP32-S3:",
               style: TextStyle(fontSize: 13, color: Colors.grey),
             ),
             const SizedBox(height: 16),
@@ -80,14 +90,18 @@ class _WifiSetupDialogState extends State<WifiSetupDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: _isLoading ? null : () => Navigator.pop(context),
           child: const Text("Annulla"),
         ),
         ElevatedButton(
           onPressed: _isLoading ? null : _submitWifi,
           child: _isLoading
-              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Text("Invia e Riavvia"),
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text("Invia"),
         ),
       ],
     );

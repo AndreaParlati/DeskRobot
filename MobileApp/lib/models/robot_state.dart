@@ -1,6 +1,6 @@
 import 'task_item.dart';
 
-enum RobotExpression { neutral, happy, dizzy, sleepy }
+enum RobotExpression { neutral, happy, sleepy }
 
 extension RobotExpressionExtension on RobotExpression {
   String get code {
@@ -11,8 +11,6 @@ extension RobotExpressionExtension on RobotExpression {
         return 'NEUTRAL';
       case RobotExpression.sleepy:
         return 'SLEEPY';
-      case RobotExpression.dizzy:
-        return 'DIZZY';
     }
   }
 
@@ -24,8 +22,6 @@ extension RobotExpressionExtension on RobotExpression {
         return '🙂 Neutrale';
       case RobotExpression.sleepy:
         return '😴 Sonno';
-      case RobotExpression.dizzy:
-        return '🤢 Nauseato';
     }
   }
 }
